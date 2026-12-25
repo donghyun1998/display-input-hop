@@ -65,7 +65,7 @@ require("display-input-hop").start({
 })
 ```
 
-Hammerspoon 메뉴에서 Reload Config를 누르면 메뉴 막대에 💻 버튼이 생긴다.
+Hammerspoon 메뉴에서 Reload Config를 누르면 메뉴 막대에 `MAC` 버튼이 생긴다.
 **KVM 모니터라면 아래 안내를 따라 `detect`를 `usb`로 바꾼다.** 더 빠르게 반응한다.
 
 | 설정 | 뜻 |

@@ -1,6 +1,12 @@
+local ICON_DIRECTORY = hs.configdir .. "/display-input-hop/icons/"
+
+local function loadIcon(fileName)
+  return assert(hs.image.imageFromPath(ICON_DIRECTORY .. fileName), "display-input-hop: 아이콘이 없습니다: " .. fileName)
+end
+
 local APPEARANCE_BY_HOST = {
-  mac = { title = "💻", tooltip = "지금 맥. 클릭하면 PC 로 전환 (⌥클릭: Hammerspoon 콘솔)" },
-  pc = { title = "🖥", tooltip = "지금 PC. 클릭하면 맥으로 전환 (⌥클릭: Hammerspoon 콘솔)" },
+  mac = { icon = loadIcon("mac.svg"), tooltip = "지금 맥. 클릭하면 PC 로 전환 (⌥클릭: Hammerspoon 콘솔)" },
+  pc = { icon = loadIcon("pc.svg"), tooltip = "지금 PC. 클릭하면 맥으로 전환 (⌥클릭: Hammerspoon 콘솔)" },
 }
 
 local function createMenuButton()
@@ -8,7 +14,7 @@ local function createMenuButton()
 
   local function showHost(host)
     local appearance = APPEARANCE_BY_HOST[host]
-    menubarItem:setTitle(appearance.title)
+    menubarItem:setIcon(appearance.icon, true) -- true 면 macOS 가 메뉴 막대 색에 맞춰 칠한다
     menubarItem:setTooltip(appearance.tooltip)
   end
 

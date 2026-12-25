@@ -10,9 +10,10 @@ if ! command -v clang >/dev/null; then
   exit 1
 fi
 
-mkdir -p "$target"
+mkdir -p "$target/icons"
 clang -Wall -O2 -o "$target/monitor-input" monitor-input.c -framework IOKit -framework CoreFoundation
 cp lua/*.lua "$target/"
+cp icons/*.svg "$target/icons/"
 
 echo "설치했습니다: $target"
 echo "README 의 '설정하기'를 따라 ~/.hammerspoon/init.lua 를 고친 뒤 Reload Config 를 누르세요."
